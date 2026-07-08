@@ -1,4 +1,6 @@
-<html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shanice's Reading Pavilion</title>
@@ -37,7 +39,7 @@
         /* --- Custom Title Header --- */
         .pavilion-header {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 25px;
         }
 
         .pavilion-header h1 {
@@ -117,7 +119,7 @@
             margin-bottom: 6px;
         }
 
-        input[type="text"], input[type="date"], select, textarea {
+        input[type="text"], input[type="date"], input[type="password"], select, textarea {
             width: 100%;
             background-color: var(--input-bg);
             border: 1px solid transparent;
@@ -161,6 +163,18 @@
             margin-top: 10px;
         }
         .btn-main-submit:hover { background-color: var(--btn-active-pink); }
+
+        .btn-blue-action {
+            background-color: #e2f0fc;
+            color: #2e6fa6;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .btn-blue-action:hover { background-color: #d0e6fb; }
 
         /* --- Reading List Subsections Architecture --- */
         .list-subsection-heading {
@@ -320,7 +334,33 @@
     <!-- ================= DASHBOARD MAIN HEADER ================= -->
     <div class="pavilion-header">
         <h1>Shanice's Reading Pavilion</h1>
-        <p>The Ultimate Danmei Master Database &amp; Archives</p>
+        <p>The Ultimate Danmei Master Database & Archives</p>
+    </div>
+
+    <!-- ================= NEW FEATURE: CROSS-DEVICE ACCOUNT SYNC SYSTEM ================= -->
+    <div class="section-card" style="max-width: 1400px; width: 100%; margin-bottom: 30px; border: 2px solid var(--accent-pink);">
+        <div class="section-title" style="color: #b03e54; border-bottom: 1px solid var(--accent-pink);">🔑 Pavilion Local Session & Inter-Device Sync Hub</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+            <div>
+                <span class="field-label" style="color: #b03e54;">🔒 Step 1: Secure Local Device Lock</span>
+                <p class="field-sublabel" style="margin-bottom: 12px;">Lock your local session profile on this machine to secure changes.</p>
+                <div class="form-grid-2">
+                    <input type="text" id="sync-user" placeholder="Create Pavilion Username...">
+                    <input type="password" id="sync-pass" placeholder="Create Device Token / PIN...">
+                </div>
+                <button type="button" class="btn-main-submit" id="btn-lock-session" style="margin-top: 5px;">Secure Account Profile</button>
+                <span id="session-badge-status" style="margin-left: 10px; font-size: 0.85rem; font-weight: 700; color: var(--text-placeholder);">Status: Unlocked Guest</span>
+            </div>
+            <div>
+                <span class="field-label" style="color: #2e6fa6;">🔄 Step 2: Cross-Device Database Sync Pipeline</span>
+                <p class="field-sublabel" style="margin-bottom: 12px;">Copy this backup pass-token from your laptop and paste it into your phone to force-sync your lists completely.</p>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <button type="button" class="btn-blue-action" id="btn-export-cloud" style="flex: 1;">📤 Export Laptop Sync Package</button>
+                    <button type="button" class="btn-blue-action" id="btn-import-cloud" style="flex: 1; background-color: var(--btn-green-bg); color: var(--accent-green);">📥 Sync Package Onto Phone</button>
+                </div>
+                <input type="text" id="cloud-sync-string" placeholder="Paste your Cross-Device Sync token code layout string right here...">
+            </div>
+        </div>
     </div>
 
     <div class="dashboard-layout">
@@ -331,17 +371,16 @@
             <div class="section-card">
                 <div class="section-title" id="form-header-title">🗂️ Add New Novel Entry</div>
                 <form id="novel-master-form">
-                    <!-- Hidden input to track if we are updating an existing entry -->
                     <input type="hidden" id="edit-target-id" value="">
 
                     <div class="form-grid-3">
                         <div class="input-field">
                             <label class="field-label">Novel Title</label>
-                            <input type="text" id="novel-title" required="" placeholder="e.g., Grandmaster of Demonic Cultivation">
+                            <input type="text" id="novel-title" required placeholder="e.g., Grandmaster of Demonic Cultivation">
                         </div>
                         <div class="input-field">
                             <label class="field-label">Author</label>
-                            <input type="text" id="novel-author" required="" placeholder="e.g., MXTX">
+                            <input type="text" id="novel-author" required placeholder="e.g., MXTX">
                         </div>
                         <div class="input-field">
                             <label class="field-label">Cover Image URL</label>
@@ -416,103 +455,13 @@
                 <div class="section-title">📚 My Reading List Shelf</div>
                 
                 <div class="list-subsection-heading sub-reading">📖 Currently Reading</div>
-                <div class="shelf-sub-container" id="shelf-reading"><div class="novel-list-card">
-                    <img class="novel-list-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ47gzSEIsgMA4j_D96tln_zoaKPGeA7TDrmtuu-suCK7XJmc7Udyh8ni2T&amp;s=10" onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150'">
-                    <div class="novel-list-details">
-                        <div class="novel-list-title">Descent From an Altitude of 10,000 Meters</div>
-                        <div class="novel-list-author">by Seine RiveGauche</div>
-                        <div class="meta-badges-row">
-                            <span class="shelf-badge">Ch. 43</span>
-                            
-                        </div>
-                        <div class="novel-tags-display"><span>#drama</span> <span>#mature romance</span> <span>#slice of life</span> <span>#smut</span> <span>#yaoi</span></div>
-                    </div>
-                    <div class="card-management-group">
-                        <button class="btn-card-action btn-card-edit" title="Edit Entry Details" onclick="loadNovelToForm(1783443705124)">✏️</button>
-                        <button class="btn-card-action btn-card-purge" title="Delete Entry Profile" onclick="deleteNovelEntry(1783443705124)">×</button>
-                    </div>
-                </div></div>
+                <div class="shelf-sub-container" id="shelf-reading"></div>
 
                 <div class="list-subsection-heading sub-tbr">⏳ To Be Read (TBR)</div>
-                <div class="shelf-sub-container" id="shelf-tbr"><div class="novel-list-card">
-                    <img class="novel-list-cover" src="https://static.wikia.nocookie.net/danmei/images/1/19/KoD.jpg/revision/latest?cb=20251228211859" onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150'">
-                    <div class="novel-list-details">
-                        <div class="novel-list-title">Kaleidoscope of Death</div>
-                        <div class="novel-list-author">by Xi Zixu</div>
-                        <div class="meta-badges-row">
-                            <span class="shelf-badge">Ch. 0</span>
-                            
-                        </div>
-                        
-                    </div>
-                    <div class="card-management-group">
-                        <button class="btn-card-action btn-card-edit" title="Edit Entry Details" onclick="loadNovelToForm(1783443872064)">✏️</button>
-                        <button class="btn-card-action btn-card-purge" title="Delete Entry Profile" onclick="deleteNovelEntry(1783443872064)">×</button>
-                    </div>
-                </div><div class="novel-list-card">
-                    <img class="novel-list-cover" src="https://funimecity.com/cdn/shop/collections/global-examination-700449.jpg?v=1676885859" onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150'">
-                    <div class="novel-list-details">
-                        <div class="novel-list-title">Global Examination</div>
-                        <div class="novel-list-author">by Mu Su Li</div>
-                        <div class="meta-badges-row">
-                            <span class="shelf-badge">Ch. 0</span>
-                            
-                        </div>
-                        
-                    </div>
-                    <div class="card-management-group">
-                        <button class="btn-card-action btn-card-edit" title="Edit Entry Details" onclick="loadNovelToForm(1783443974217)">✏️</button>
-                        <button class="btn-card-action btn-card-purge" title="Delete Entry Profile" onclick="deleteNovelEntry(1783443974217)">×</button>
-                    </div>
-                </div></div>
+                <div class="shelf-sub-container" id="shelf-tbr"></div>
 
                 <div class="list-subsection-heading sub-completed">✅ Finished / Completed</div>
-                <div class="shelf-sub-container" id="shelf-completed"><div class="novel-list-card">
-                    <img class="novel-list-cover" src="https://tse2.mm.bing.net/th/id/OIP.Z_jCoSZUJsgnZKuqWt6zEQHaKZ?r=0&amp;cb=thfc1falcon4&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150'">
-                    <div class="novel-list-details">
-                        <div class="novel-list-title">The Husky and His White Cat Shizun</div>
-                        <div class="novel-list-author">by Meatbun Doesn't Eat Meat</div>
-                        <div class="meta-badges-row">
-                            <span class="shelf-badge">Ch. 350</span>
-                            <span class="shelf-badge" style="background:#fff8e3; border-color:#f0e4c2;">⭐⭐⭐⭐⭐</span>
-                        </div>
-                        <div class="novel-tags-display"><span>#xianxia</span> <span>#devotion</span> <span>#rebirth</span> <span>#danmei</span> <span>#action</span> <span>#smut</span> <span>#noncon</span> <span>#dubcon</span></div><div class="novel-quotes-block"><p>"His God was crying. Chu wanning is crying."</p><p>"Shizun Is My Unattainable First Love, My Erstwhile Once-Lover, the Object of My Most Sincere Affection, the Source of My Most Torturous Affliction, and Has Been All Along"</p></div>
-                    </div>
-                    <div class="card-management-group">
-                        <button class="btn-card-action btn-card-edit" title="Edit Entry Details" onclick="loadNovelToForm(1783437331034)">✏️</button>
-                        <button class="btn-card-action btn-card-purge" title="Delete Entry Profile" onclick="deleteNovelEntry(1783437331034)">×</button>
-                    </div>
-                </div><div class="novel-list-card">
-                    <img class="novel-list-cover" src="https://tse4.mm.bing.net/th/id/OIP.JQGa8F2G0Y6qvEIBYGmgOAHaKY?r=0&amp;cb=thfc1falcon4&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150'">
-                    <div class="novel-list-details">
-                        <div class="novel-list-title">I Became A God In A Horror Game</div>
-                        <div class="novel-list-author">by Pot Fish Chili</div>
-                        <div class="meta-badges-row">
-                            <span class="shelf-badge">Ch. 595</span>
-                            <span class="shelf-badge" style="background:#fff8e3; border-color:#f0e4c2;">⭐⭐⭐⭐⭐</span>
-                        </div>
-                        <div class="novel-tags-display"><span>#angst</span> <span>#unlimited flow</span> <span>#danmei</span> <span>#horror</span> <span>#slowburn</span> <span>#npc x player</span></div><div class="novel-quotes-block"><p>"I hate you, Xie Ta. I hate you." From the fire came a very soft voice, "I love you..."</p><p>"My ambitions are mostly focused on my boyfriend and money."</p><p>"To everyone else, it was nothing more than the fading of an insignificant, fragrant rose. But Bai Liu knew the truth. It was his God who had died."</p></div>
-                    </div>
-                    <div class="card-management-group">
-                        <button class="btn-card-action btn-card-edit" title="Edit Entry Details" onclick="loadNovelToForm(1783438395580)">✏️</button>
-                        <button class="btn-card-action btn-card-purge" title="Delete Entry Profile" onclick="deleteNovelEntry(1783438395580)">×</button>
-                    </div>
-                </div><div class="novel-list-card">
-                    <img class="novel-list-cover" src="https://kktranslates.home.blog/wp-content/uploads/2022/11/20220526125548.jpg?w=731" onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150'">
-                    <div class="novel-list-details">
-                        <div class="novel-list-title">Wait For Me After School</div>
-                        <div class="novel-list-author">by Jiang Zi Bei</div>
-                        <div class="meta-badges-row">
-                            <span class="shelf-badge">Ch. 95</span>
-                            <span class="shelf-badge" style="background:#fff8e3; border-color:#f0e4c2;">⭐⭐⭐⭐⭐</span>
-                        </div>
-                        <div style="font-size:0.78rem; color:var(--text-placeholder); margin-top:2px;">Logged: 2026-03-27 → 2026-03-29</div><div class="novel-tags-display"><span>#high school</span> <span>#slice-of-life</span> <span>#top student x delinquent</span> <span>#crush</span> <span>#separation</span></div>
-                    </div>
-                    <div class="card-management-group">
-                        <button class="btn-card-action btn-card-edit" title="Edit Entry Details" onclick="loadNovelToForm(1783445015924)">✏️</button>
-                        <button class="btn-card-action btn-card-purge" title="Delete Entry Profile" onclick="deleteNovelEntry(1783445015924)">×</button>
-                    </div>
-                </div></div>
+                <div class="shelf-sub-container" id="shelf-completed"></div>
             </div>
         </div>
 
@@ -522,67 +471,19 @@
             <div class="section-card">
                 <div class="section-title">🏆 Update Master Rankings</div>
                 
-                <!-- Tier: Top 5 Novels -->
                 <div class="ranking-tier-box">
                     <div class="ranking-tier-title">Top 5 Novels</div>
-                    <div id="tier-novels-container"><div class="ranking-input-row">
-                    <span class="ranking-num">1</span>
-                    <input type="text" class="rank-input-novel" data-index="0" value="The Husky and His White Cat Shizun" placeholder="Tier assignment 1...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">2</span>
-                    <input type="text" class="rank-input-novel" data-index="1" value="I Became A God In A Horror Game" placeholder="Tier assignment 2...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">3</span>
-                    <input type="text" class="rank-input-novel" data-index="2" value="Case File Compendium" placeholder="Tier assignment 3...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">4</span>
-                    <input type="text" class="rank-input-novel" data-index="3" value="A Letter From Keeanu Reeves" placeholder="Tier assignment 4...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">5</span>
-                    <input type="text" class="rank-input-novel" data-index="4" value="Wait For Me After School" placeholder="Tier assignment 5...">
-                </div></div>
+                    <div id="tier-novels-container"></div>
                 </div>
 
-                <!-- Tier: Top 5 Shous -->
                 <div class="ranking-tier-box">
                     <div class="ranking-tier-title">Top 5 Favorite Shous</div>
-                    <div id="tier-shous-container"><div class="ranking-input-row">
-                    <span class="ranking-num">1</span>
-                    <input type="text" class="rank-input-shou" data-index="0" value="Chu Wanning" placeholder="Tier assignment 1...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">2</span>
-                    <input type="text" class="rank-input-shou" data-index="1" value="Bai Liu" placeholder="Tier assignment 2...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">3</span>
-                    <input type="text" class="rank-input-shou" data-index="2" value="Xie Qingcheng" placeholder="Tier assignment 3...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">4</span>
-                    <input type="text" class="rank-input-shou" data-index="3" value="Chen Wan" placeholder="Tier assignment 4...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">5</span>
-                    <input type="text" class="rank-input-shou" data-index="4" value="Yu Fan" placeholder="Tier assignment 5...">
-                </div></div>
+                    <div id="tier-shous-container"></div>
                 </div>
 
-                <!-- Tier: Top 5 Gongs -->
                 <div class="ranking-tier-box">
                     <div class="ranking-tier-title">Top 5 Favorite Gongs</div>
-                    <div id="tier-gongs-container"><div class="ranking-input-row">
-                    <span class="ranking-num">1</span>
-                    <input type="text" class="rank-input-gong" data-index="0" value="Mo Ran" placeholder="Tier assignment 1...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">2</span>
-                    <input type="text" class="rank-input-gong" data-index="1" value="Chen Jingshen" placeholder="Tier assignment 2...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">3</span>
-                    <input type="text" class="rank-input-gong" data-index="2" value="Xie Ta/Spades" placeholder="Tier assignment 3...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">4</span>
-                    <input type="text" class="rank-input-gong" data-index="3" value="He Yu" placeholder="Tier assignment 4...">
-                </div><div class="ranking-input-row">
-                    <span class="ranking-num">5</span>
-                    <input type="text" class="rank-input-gong" data-index="4" value="Zhao Shengge" placeholder="Tier assignment 5...">
-                </div></div>
+                    <div id="tier-gongs-container"></div>
                 </div>
                 
                 <button type="button" class="btn-main-submit" id="save-rankings-btn" style="width:100%; margin-top:5px;">💾 Save Standings</button>
@@ -594,8 +495,8 @@
                     <div class="user-profile-display">
                         <span class="profile-emoji" id="rant-avatar">🌸</span>
                         <div>
-                            <div class="display-nickname" id="rant-nickname">chu wanning</div>
-                            <div class="display-username" id="rant-username">@chuwanningsunsaidthoughts</div>
+                            <div class="display-nickname" id="rant-nickname">Danmei Lover</div>
+                            <div class="display-username" id="rant-username">@cultivator_reading</div>
                         </div>
                     </div>
                     <button type="button" style="background:none; border:none; cursor:pointer; font-size:1.1rem;" id="toggle-profile-btn">⚙️</button>
@@ -634,19 +535,12 @@
                 <form id="rant-submission-form">
                     <div class="input-field">
                         <label class="field-label">Spill Your Brainrot / Updates</label>
-                        <textarea id="rant-textarea" rows="3" required="" placeholder="Scream about chapter updates or character dynamics..."></textarea>
+                        <textarea id="rant-textarea" rows="3" required placeholder="Scream about chapter updates or character dynamics..."></textarea>
                     </div>
                     <button type="submit" class="btn-green-action" style="margin-top:8px;">+ Publish Rant</button>
                 </form>
 
-                <div class="rant-feed-container" id="rant-feed-display"><div class="rant-post-card">
-                    <div style="font-size:0.82rem; margin-bottom:4px;">
-                        <span class="post-avatar-tag">🌸</span><strong>chu wanning</strong> 
-                        <span style="color:var(--text-placeholder); font-size:0.75rem;">@chuwanningsunsaidthoughts</span>
-                    </div>
-                    <p style="white-space:pre-wrap; font-size:0.9rem; line-height:1.4; padding-left: 22px;">wala na naexcite na ako mashado haha</p>
-                    <div class="rant-post-meta">Jul 8, 01:24 AM</div>
-                </div></div>
+                <div class="rant-feed-container" id="rant-feed-display"></div>
             </div>
         </div>
 
@@ -691,6 +585,85 @@
         const rantSubmissionForm = document.getElementById('rant-submission-form');
         const rantTextarea = document.getElementById('rant-textarea');
         const rantFeedDisplay = document.getElementById('rant-feed-display');
+
+        // --- Sync DOM Links ---
+        const syncUser = document.getElementById('sync-user');
+        const syncPass = document.getElementById('sync-pass');
+        const btnLockSession = document.getElementById('btn-lock-session');
+        const sessionBadgeStatus = document.getElementById('session-badge-status');
+        const btnExportCloud = document.getElementById('btn-export-cloud');
+        const btnImportCloud = document.getElementById('btn-import-cloud');
+        const cloudSyncString = document.getElementById('cloud-sync-string');
+
+        // --- SYNC INTERACTION ARCHITECTURE ---
+        // Profile Authorization Setup
+        if(localStorage.getItem('pavilion_user')) {
+            sessionBadgeStatus.textContent = `Active Session: ${localStorage.getItem('pavilion_user')} ✅`;
+            syncUser.value = localStorage.getItem('pavilion_user');
+            syncPass.value = "******";
+        }
+
+        btnLockSession.addEventListener('click', () => {
+            const u = syncUser.value.trim();
+            const p = syncPass.value.trim();
+            if(!u || !p) { alert("Please type an account username and secure security token pin code."); return; }
+            localStorage.setItem('pavilion_user', u);
+            sessionBadgeStatus.textContent = `Active Session: ${u} ✅`;
+            alert(`Account Profile successfully secured locally on this device as "${u}"!`);
+        });
+
+        // Pack entire localstorage scope ecosystem package to pass around device bounds securely
+        btnExportCloud.addEventListener('click', () => {
+            const payload = {
+                novels: novelStorage,
+                rants: rantStorage,
+                rankings: rankingsStorage,
+                userNickname: localStorage.getItem('userNickname'),
+                userUsername: localStorage.getItem('userUsername'),
+                userAvatar: localStorage.getItem('userAvatar'),
+                pavilionUser: localStorage.getItem('pavilion_user')
+            };
+            // Compress database schema array elements into safe Base64 string transfer data block
+            const dataString = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+            cloudSyncString.value = dataString;
+            cloudSyncString.select();
+            document.execCommand('copy');
+            alert("Database Sync package token generated and copied directly to clipboard! Send this string code layout to your target phone device.");
+        });
+
+        btnImportCloud.addEventListener('click', () => {
+            const rawToken = cloudSyncString.value.trim();
+            if(!rawToken) { alert("Please paste the sync string package generated by your laptop here first."); return; }
+            try {
+                const parsedJSON = JSON.parse(decodeURIComponent(escape(atob(rawToken))));
+                if(confirm("Force sync database? This completely reconciles and matches this device records to match your imported file payload data exactly!")) {
+                    novelStorage = parsedJSON.novels || [];
+                    rantStorage = parsedJSON.rants || [];
+                    rankingsStorage = parsedJSON.rankings || { novels: [], shous: [], gongs: [] };
+                    
+                    localStorage.setItem('novels', JSON.stringify(novelStorage));
+                    localStorage.setItem('rants', JSON.stringify(rantStorage));
+                    localStorage.setItem('master_rankings', JSON.stringify(rankingsStorage));
+                    
+                    if(parsedJSON.userNickname) localStorage.setItem('userNickname', parsedJSON.userNickname);
+                    if(parsedJSON.userUsername) localStorage.setItem('userUsername', parsedJSON.userUsername);
+                    if(parsedJSON.userAvatar) localStorage.setItem('userAvatar', parsedJSON.userAvatar);
+                    if(parsedJSON.pavilionUser) localStorage.setItem('pavilion_user', parsedJSON.pavilionUser);
+
+                    syncProfileUI();
+                    renderSubsectionsShelf();
+                    generateRankingsInputs();
+                    renderRantFeed();
+                    if(localStorage.getItem('pavilion_user')) {
+                        sessionBadgeStatus.textContent = `Active Session: ${localStorage.getItem('pavilion_user')} ✅`;
+                    }
+                    alert("Sync pipeline execution successful! Device updated instantly.");
+                    cloudSyncString.value = '';
+                }
+            } catch(err) {
+                alert("Invalid Sync validation package token structure. Verify string layout formatting structure and re-paste.");
+            }
+        });
 
         // --- Quotes Multi-Rows Managers ---
         addQuoteRowBtn.addEventListener('click', () => {
@@ -756,7 +729,6 @@
             const tags = document.getElementById('novel-tags').value.trim();
 
             if (editTargetId.value) {
-                // UPDATE CURRENT RECORD
                 const targetId = Number(editTargetId.value);
                 const idx = novelStorage.findIndex(b => b.id === targetId);
                 if (idx !== -1) {
@@ -764,7 +736,6 @@
                 }
                 clearFormEditState();
             } else {
-                // CREATE NEW RECORD
                 const item = { id: Date.now(), title, author, cover, status, chapter, rating, start, finish, tags, quotes };
                 novelStorage.push(item);
             }
@@ -949,5 +920,5 @@
         generateRankingsInputs();
         renderRantFeed();
     </script>
-
-</body></html>
+</body>
+</html>

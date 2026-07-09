@@ -239,6 +239,19 @@
         }
 
         .novel-tags-display { font-size: 0.8rem; color: var(--text-placeholder); margin-top: 2px; }
+        
+        /* Styled Review Block */
+        .novel-review-display {
+            margin-top: 6px;
+            background-color: #ffffff;
+            border: 1px dashed #e3d3e8;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
         .novel-quotes-block {
             margin-top: 6px;
             border-left: 2px solid var(--accent-pink);
@@ -337,7 +350,7 @@
         <p>The Ultimate Danmei Master Database & Archives</p>
     </div>
 
-    <!-- ================= NEW FEATURE: CROSS-DEVICE ACCOUNT SYNC SYSTEM ================= -->
+    <!-- ================= CROSS-DEVICE ACCOUNT SYNC SYSTEM ================= -->
     <div class="section-card" style="max-width: 1400px; width: 100%; margin-bottom: 30px; border: 2px solid var(--accent-pink);">
         <div class="section-title" style="color: #b03e54; border-bottom: 1px solid var(--accent-pink);">🔑 Pavilion Local Session & Inter-Device Sync Hub</div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
@@ -430,6 +443,12 @@
                         <label class="field-label">Novel Tags / Tropes</label>
                         <span class="field-sublabel">Separate with commas (e.g., slowburn, mutual devotion)</span>
                         <input type="text" id="novel-tags" placeholder="reincarnation, historical, angst...">
+                    </div>
+
+                    <!-- NEW UPDATED FIELD: REVIEW / NOTE BLOCK -->
+                    <div class="input-field" style="margin-top: 12px;">
+                        <label class="field-label">Review / Reading Notes</label>
+                        <textarea id="novel-review" rows="3" placeholder="Write down your thoughts, character analysis, brainrot rants, or status details..."></textarea>
                     </div>
 
                     <div class="input-field" style="margin-top: 12px;">
@@ -596,7 +615,6 @@
         const cloudSyncString = document.getElementById('cloud-sync-string');
 
         // --- SYNC INTERACTION ARCHITECTURE ---
-        // Profile Authorization Setup
         if(localStorage.getItem('pavilion_user')) {
             sessionBadgeStatus.textContent = `Active Session: ${localStorage.getItem('pavilion_user')} ✅`;
             syncUser.value = localStorage.getItem('pavilion_user');
@@ -612,7 +630,6 @@
             alert(`Account Profile successfully secured locally on this device as "${u}"!`);
         });
 
-        // Pack entire localstorage scope ecosystem package to pass around device bounds securely
         btnExportCloud.addEventListener('click', () => {
             const payload = {
                 novels: novelStorage,
@@ -623,12 +640,11 @@
                 userAvatar: localStorage.getItem('userAvatar'),
                 pavilionUser: localStorage.getItem('pavilion_user')
             };
-            // Compress database schema array elements into safe Base64 string transfer data block
             const dataString = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
             cloudSyncString.value = dataString;
             cloudSyncString.select();
             document.execCommand('copy');
-            alert("Database Sync package token generated and copied directly to clipboard! Send this string code layout to your target phone device.");
+            alert("Database Sync package token generated and copied directly to clipboard! Send this string code layout to your phone.");
         });
 
         btnImportCloud.addEventListener('click', () => {
@@ -727,16 +743,17 @@
             const start = document.getElementById('novel-start').value;
             const finish = document.getElementById('novel-finish').value;
             const tags = document.getElementById('novel-tags').value.trim();
+            const review = document.getElementById('novel-review').value.trim(); // Captured Review Text Input
 
             if (editTargetId.value) {
                 const targetId = Number(editTargetId.value);
                 const idx = novelStorage.findIndex(b => b.id === targetId);
                 if (idx !== -1) {
-                    novelStorage[idx] = { id: targetId, title, author, cover, status, chapter, rating, start, finish, tags, quotes };
+                    novelStorage[idx] = { id: targetId, title, author, cover, status, chapter, rating, start, finish, tags, review, quotes };
                 }
                 clearFormEditState();
             } else {
-                const item = { id: Date.now(), title, author, cover, status, chapter, rating, start, finish, tags, quotes };
+                const item = { id: Date.now(), title, author, cover, status, chapter, rating, start, finish, tags, review, quotes };
                 novelStorage.push(item);
             }
 
@@ -765,6 +782,7 @@
             document.getElementById('novel-start').value = book.start || '';
             document.getElementById('novel-finish').value = book.finish || '';
             document.getElementById('novel-tags').value = book.tags || '';
+            document.getElementById('novel-review').value = book.review || ''; // Populated review upon edit
 
             quotesWrapperBox.innerHTML = '';
             if (book.quotes && book.quotes.length > 0) {
@@ -807,6 +825,9 @@
                 let tagsHTML = book.tags ? `<div class="novel-tags-display">${book.tags.split(',').map(t => `<span>#${t.trim()}</span>`).join(' ')}</div>` : '';
                 let quotesHTML = (book.quotes && book.quotes.length > 0) ? `<div class="novel-quotes-block">${book.quotes.map(q => `<p>"${q}"</p>`).join('')}</div>` : '';
                 let dateDisplay = book.start ? `<div style="font-size:0.78rem; color:var(--text-placeholder); margin-top:2px;">Logged: ${book.start}${book.finish ? ` → ${book.finish}` : ''}</div>` : '';
+                
+                // NEW DISPLAY RENDERER: REVIEW BLOCK RENDERING PREFERENCE
+                let reviewHTML = book.review ? `<div class="novel-review-display"><strong>Notes:</strong> ${book.review.replace(/\n/g, '<br>')}</div>` : '';
 
                 card.innerHTML = `
                     <img class="novel-list-cover" src="${book.cover}" onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150'">
@@ -817,7 +838,7 @@
                             <span class="shelf-badge">Ch. ${book.chapter}</span>
                             ${book.rating ? `<span class="shelf-badge" style="background:#fff8e3; border-color:#f0e4c2;">${book.rating}</span>` : ''}
                         </div>
-                        ${dateDisplay}${tagsHTML}${quotesHTML}
+                        ${dateDisplay}${tagsHTML}${reviewHTML}${quotesHTML}
                     </div>
                     <div class="card-management-group">
                         <button class="btn-card-action btn-card-edit" title="Edit Entry Details" onclick="loadNovelToForm(${book.id})">✏️</button>
